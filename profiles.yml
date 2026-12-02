@@ -1,0 +1,12 @@
+platform:
+  target: prod
+  outputs:
+    prod:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'postgres') }}"
+      port: 5432
+      user: warehouse
+      password: "{{ env_var('WAREHOUSE_DB_PASSWORD') }}"
+      dbname: warehouse
+      schema: analytics
+      threads: 2
