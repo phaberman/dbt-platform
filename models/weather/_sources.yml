@@ -1,0 +1,14 @@
+verion: 2
+
+sources:
+  - name: raw_weather
+    description: Open-Meteo daily weather, loaded by dlt from the Dagster pipeline.
+    schema: raw_weather
+    tables:
+      - name: daily_weather
+        description: One row per city per day, covering 7 past days and 7 forecast days.
+        config:
+          loaded_at_field: "to_timestamp(_dlt_load_id::double precision)"
+          freshness:
+            warn_after: {count: 36, period: hour}
+            error_after: {count: 72, period: hour}

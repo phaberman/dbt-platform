@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_weather__daily_weather
+    description: Daily weather per city from Open-Meteo, renamed with units in the column names.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - city
+              - weather_date
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "temp_max_c >= temp_min_c"
+    columns:
+      - name: city
+        description: City name in lowercase.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["shanghai", "atlanta"]
+      - name: weather_date
+        description: Calendar day in the city's local time zone.
+        data_tests:
+          - not_null
+      - name: humidity_mean_pct
+        description: Mean relative humidity for the day, in percent.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
