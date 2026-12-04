@@ -7,6 +7,9 @@ sources:
     tables:
       - name: daily_weather
         description: One row per city per day, covering 7 past days and 7 forecast days.
+        meta:
+          dagster:
+            asset_key: ["dlt_open_meteo_daily_weather"]
         config:
           loaded_at_field: "to_timestamp(_dlt_load_id::double precision)"
           freshness:
