@@ -11,5 +11,8 @@ models:
   platform:
     +materialized: view
     weather:
+      +meta:
+        dagster:
+          group: weather
       marts:
         +materialized: table
