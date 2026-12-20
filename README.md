@@ -1,5 +1,7 @@
 # dbt-platform
 
+[![dbt CI](https://github.com/phaberman/dbt-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/phaberman/dbt-platform/actions/workflows/ci.yml)
+
 dbt models for my self-hosted data platform. Ingestion and orchestration live in
 [data-platform](https://github.com/phaberman/data-platform): Dagster loads raw
 data with dlt into Postgres, then runs `dbt build` on this project as part of
@@ -41,7 +43,23 @@ docker exec -w /opt/dagster/dbt dagster-webserver dbt build
 Other useful commands: `dbt parse`, `dbt source freshness`, `dbt debug`, `dbt deps`.
 Normally Dagster runs `dbt build` itself, so manual runs are for debugging.
 
+## CI
+
+Every pull request to `main` runs two checks (`.github/workflows/ci.yml`), and
+both must pass before merging:
+
+- **dbt-build**: starts a throwaway Postgres 17 inside the GitHub job, loads six
+  invented rows (`ci/seed_raw_weather.sql`), and runs `dbt build --target ci`
+  (all models and tests). No secrets are needed: the `ci` target in
+  `profiles.yml` points at that throwaway database.
+- **lint**: runs sqlfluff on `models/` with the settings in `.sqlfluff`
+  (Postgres dialect, jinja templater). Run it locally with `sqlfluff lint models`.
+
+The checks run again on `main` after each merge.
+
 ## Versions
 
 dbt-core 1.12.8, dbt-postgres 1.11.0, dbt_utils 1.4.2 (pinned in
-`data-platform/requirements.txt` and `package-lock.yml`).
+`data-platform/requirements.txt` and `package-lock.yml`). CI installs the same
+dbt versions plus sqlfluff 4.6.1 from `requirements-ci.txt`, which must match
+the production pins.

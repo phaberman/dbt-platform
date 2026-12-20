@@ -10,3 +10,14 @@ platform:
       dbname: warehouse
       schema: analytics
       threads: 2
+    # Throwaway Postgres that exists only during a GitHub Actions run.
+    # These values are not secret: the database is deleted after each run.
+    ci:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: ci
+      password: ci
+      dbname: ci
+      schema: analytics
+      threads: 2

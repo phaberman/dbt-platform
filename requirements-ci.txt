@@ -1,0 +1,6 @@
+# dbt versions for CI (.github/workflows/ci.yml).
+# MUST MATCH the dbt-core and dbt-postgres pins in data-platform/requirements.txt,
+# which production runs. Nothing enforces this: change both files together.
+dbt-core==1.12.8
+dbt-postgres==1.11.0
+sqlfluff==4.6.1
