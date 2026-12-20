@@ -19,7 +19,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["shanghai", "atlanta"]
+                values: ["shanghai"]
       - name: weather_date
         description: Calendar day in the city's local time zone.
         data_tests:
