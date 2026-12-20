@@ -1,0 +1,7 @@
+[sqlfluff]
+dialect = postgres
+templater = jinja
+
+[sqlfluff:templater:jinja]
+# Stand-ins for dbt's ref() and source(), so models lint without dbt or a database.
+apply_dbt_builtins = True
