@@ -16,3 +16,10 @@ models:
           group: weather
       marts:
         +materialized: table
+
+seeds:
+  platform:
+    wmo_weather_codes:
+      +meta:
+        dagster:
+          group: weather
