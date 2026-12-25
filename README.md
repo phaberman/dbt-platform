@@ -12,6 +12,7 @@ the same nightly job, with every dbt test reported as a Dagster asset check.
 | Layer | Model | Materialized |
 |---|---|---|
 | Source | `raw_weather.daily_weather` (Open-Meteo, loaded by dlt) | — |
+| Seed | `wmo_weather_codes` (WMO code labels and groups) | table |
 | Staging | `stg_weather__daily_weather` | view |
 | Marts | `dim_location`, `fct_daily_weather` | table |
 

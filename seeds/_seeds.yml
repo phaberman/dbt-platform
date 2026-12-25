@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: wmo_weather_codes
+    description: WMO weather codes used by Open-Meteo, with a label and a short group.
+    columns:
+      - name: weather_code
+        description: WMO code. Unique key of this table.
+        data_tests:
+          - unique
+          - not_null
+      - name: description
+        description: Readable label for the code.
+      - name: weather_group
+        description: Short category for filtering.

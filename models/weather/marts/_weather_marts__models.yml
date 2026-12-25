@@ -33,3 +33,13 @@ models:
           - not_null
       - name: temp_avg_c
         description: Midpoint of the day's high and low temperature, in degrees Celsius.
+
+      - name: weather_code
+        description: WMO code for the day's weather. Labels are in wmo_weather_codes.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('wmo_weather_codes')
+                field: weather_code
+              config:
+                severity: warn
